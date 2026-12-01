@@ -48,6 +48,7 @@
 }
 
 html {
+  background: var(--ivory-2);
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
   -webkit-text-size-adjust: 100%;
@@ -100,6 +101,11 @@ p {
 
 a {
   color: inherit;
+}
+
+/* Arriba de la página, la zona de rebote/sobre-scroll se ve oscura como la sección principal */
+html.at-top {
+  background: var(--ink);
 }
 
 ul,
@@ -277,7 +283,8 @@ main:focus {
     box-shadow 0.4s var(--ease);
 }
 .site-header.is-dark {
-  background: transparent;
+  /* Fondo sólido: Safari en iPhone toma este color para la barra de estado */
+  background: var(--ink);
 }
 .site-header.is-light {
   background: rgba(255, 255, 255, 0.92);
@@ -285,6 +292,11 @@ main:focus {
   -webkit-backdrop-filter: saturate(160%) blur(16px);
   border-bottom-color: rgba(228, 220, 205, 0.8);
   box-shadow: 0 10px 30px -24px rgba(23, 25, 29, 0.45);
+}
+.site-header {
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 .header-inner {
   display: flex;
@@ -452,7 +464,8 @@ main:focus {
   justify-content: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: calc(var(--header-h) + clamp(12px, 3vh, 40px)) 0 clamp(64px, 11vh, 104px);
+  padding: calc(var(--header-h) + env(safe-area-inset-top) + clamp(12px, 3vh, 40px)) 0
+    calc(clamp(64px, 11vh, 104px) + env(safe-area-inset-bottom));
   background: var(--ink);
   color: var(--ivory);
   overflow: hidden;
@@ -471,7 +484,7 @@ main:focus {
   position: absolute;
   width: 60vmax;
   height: 60vmax;
-  top: -10vmax;
+  top: 6vh;
   right: -14vmax;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(74, 96, 133, 0.28), transparent 62%);
@@ -575,7 +588,7 @@ main:focus {
 .hero-illustration {
   width: 100%;
   height: auto;
-  max-height: calc(100svh - var(--header-h) - 150px);
+  max-height: calc(100svh - var(--header-h) - env(safe-area-inset-top) - 150px);
 }
 .scroll-cue {
   position: absolute;
@@ -2405,11 +2418,12 @@ a.contact-item:hover {
   color: var(--accent);
 }
 .footer-bottom {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
-  padding-block: 24px;
+  padding-top: 24px;
   border-top: 1px solid var(--line);
   font-size: 0.875rem;
   color: var(--muted);

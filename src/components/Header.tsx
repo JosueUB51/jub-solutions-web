@@ -55,6 +55,13 @@ export function Header() {
 
   const light = scrolled || open
 
+  // Colores del navegador (barra de estado / zona de rebote) según el estado del menú
+  useEffect(() => {
+    const color = light ? '#ffffff' : '#17191d'
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color)
+    document.documentElement.classList.toggle('at-top', !light)
+  }, [light])
+
   return (
     <header className={`site-header ${light ? 'is-light' : 'is-dark'}${open ? ' is-open' : ''}`}>
       <div className="container header-inner">
