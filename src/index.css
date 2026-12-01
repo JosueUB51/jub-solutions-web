@@ -48,6 +48,7 @@
 }
 
 html {
+  /* Mismo color que el pie de página: zona de rebote inferior y barra inferior de Safari */
   background: var(--ivory-2);
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
@@ -288,9 +289,8 @@ main:focus {
   background: var(--ink);
 }
 .site-header.is-light {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: saturate(160%) blur(16px);
-  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  /* Blanco sólido: Safari en iPhone toma este color para la barra de estado */
+  background: #ffffff;
   border-bottom-color: rgba(228, 220, 205, 0.8);
   box-shadow: 0 10px 30px -24px rgba(23, 25, 29, 0.45);
 }
