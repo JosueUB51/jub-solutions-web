@@ -110,7 +110,7 @@ export function HeroIllustration() {
 /* ---------- Consola de eventos (decorativa) ---------- */
 
 const events = [
-  ['venta', 'inventario actualizado'],
+  ['venta', 'stock actualizado'],
   ['pago recibido', 'conciliado'],
   ['cliente nuevo', 'expediente'],
   ['acceso validado', 'bitácora'],

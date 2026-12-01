@@ -144,17 +144,18 @@ main:focus {
 .skip-link {
   position: fixed;
   left: 16px;
-  top: -60px;
+  top: 12px;
+  transform: translateY(-200%);
   z-index: 100;
   padding: 10px 16px;
   background: var(--ivory);
   color: var(--ink);
   border-radius: 10px;
   text-decoration: none;
-  transition: top 0.2s var(--ease);
+  transition: transform 0.2s var(--ease);
 }
 .skip-link:focus {
-  top: 12px;
+  transform: none;
 }
 
 .eyebrow {
@@ -351,6 +352,7 @@ main:focus {
 .nav-desktop a {
   position: relative;
   display: inline-block;
+  white-space: nowrap;
   padding: 10px 14px;
   border-radius: 999px;
   font-size: 0.9688rem;
@@ -879,6 +881,7 @@ main:focus {
 }
 .console-title {
   flex: 1;
+  white-space: nowrap;
 }
 .console-live {
   display: inline-flex;
@@ -2167,7 +2170,7 @@ li:not(.is-new) .c-to {
 }
 .contact-panel {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(32px, 5vw, 72px);
   padding: clamp(28px, 5.5vw, 72px);
   border-radius: var(--radius-lg);
@@ -2452,6 +2455,41 @@ a.contact-item:hover {
 }
 
 /* ---------- Responsivo ---------- */
+@media (min-width: 921px) and (max-width: 1180px) {
+  .header-inner {
+    gap: 18px;
+  }
+  .header-logo .logo-img {
+    width: 188px;
+  }
+  .is-light .header-logo .logo-img {
+    width: 176px;
+  }
+  .nav-desktop a {
+    padding: 10px 10px;
+    font-size: 0.9375rem;
+  }
+  .nav-desktop a::after {
+    left: 10px;
+    right: 10px;
+  }
+  .header-cta {
+    padding: 0 16px;
+  }
+  .hero-console {
+    width: 50%;
+    font-size: 10px;
+  }
+  .console-bar,
+  .console-lines {
+    padding-inline: 9px;
+  }
+  .console-live {
+    font-size: 0;
+    gap: 0;
+  }
+}
+
 @media (max-width: 1080px) {
   .bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2489,7 +2527,11 @@ a.contact-item:hover {
   }
   .hero {
     justify-content: flex-start;
-    padding-bottom: 88px;
+    padding-top: calc(var(--header-h) + env(safe-area-inset-top) + 8px);
+    padding-bottom: 72px;
+  }
+  .hero .eyebrow {
+    margin-bottom: 14px;
   }
   .hero-grid {
     grid-template-columns: 1fr;
@@ -2522,7 +2564,16 @@ a.contact-item:hover {
     justify-self: start;
   }
   .contact-panel {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-console {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: 100%;
+    max-width: 380px;
+    margin: 4px auto 0;
   }
   .footer-top {
     grid-template-columns: 1fr 1fr;
@@ -2549,14 +2600,7 @@ a.contact-item:hover {
   .hero-status {
     display: none;
   }
-  .hero-console {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    width: 100%;
-    margin-top: 4px;
-  }
+
   .hero {
     padding-bottom: 48px;
   }
@@ -2629,6 +2673,48 @@ a.contact-item:hover {
   }
   .footer-top {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --gutter: 16px;
+  }
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+  .contact-panel {
+    padding: 24px 18px;
+    border-radius: 22px;
+  }
+  .form-card {
+    padding: 18px 16px;
+  }
+  .hero h1 {
+    font-size: 2.15rem;
+  }
+  .header-logo .logo-img,
+  .is-light .header-logo .logo-img {
+    width: 156px;
+  }
+  .timeline-card {
+    padding: 16px 14px 18px;
+  }
+  .timeline-step {
+    gap: 10px;
+    grid-template-columns: 36px 1fr;
+  }
+  .timeline-marker {
+    width: 36px;
+    height: 36px;
+    font-size: 0.8125rem;
+  }
+  .timeline-track {
+    left: 17px;
+  }
+  .more-services {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
