@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Icon } from './Icon'
 
 /* ---------- Mini ilustraciones (decorativas) ---------- */
@@ -181,25 +182,83 @@ const more = [
 ] as const
 
 export function Services() {
+  const sectionRef = useRef<HTMLElement>(null)
+
+  // Luz que sigue al cursor sobre las tarjetas + ligera inclinación 3D (solo con mouse)
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!fine) return
+    const cards = Array.from(section.querySelectorAll<HTMLElement>('.glow-card'))
+    let raf = 0
+    let last: PointerEvent | null = null
+    const paint = () => {
+      raf = 0
+      if (!last) return
+      for (const c of cards) {
+        const r = c.getBoundingClientRect()
+        const x = last.clientX - r.left
+        const y = last.clientY - r.top
+        c.style.setProperty('--mx', `${x}px`)
+        c.style.setProperty('--my', `${y}px`)
+        if (!reduce && c.matches(':hover') && c.classList.contains('tilt')) {
+          const rx = ((y / r.height) - 0.5) * -5
+          const ry = ((x / r.width) - 0.5) * 5
+          c.style.setProperty('--rx', `${rx.toFixed(2)}deg`)
+          c.style.setProperty('--ry', `${ry.toFixed(2)}deg`)
+        }
+      }
+    }
+    const onMove = (e: PointerEvent) => {
+      last = e
+      if (!raf) raf = requestAnimationFrame(paint)
+    }
+    const onLeaveCard = (e: Event) => {
+      const c = e.currentTarget as HTMLElement
+      c.style.setProperty('--rx', '0deg')
+      c.style.setProperty('--ry', '0deg')
+    }
+    section.addEventListener('pointermove', onMove)
+    cards.forEach((c) => c.addEventListener('pointerleave', onLeaveCard))
+    return () => {
+      section.removeEventListener('pointermove', onMove)
+      cards.forEach((c) => c.removeEventListener('pointerleave', onLeaveCard))
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+
   return (
-    <section id="servicios" className="section services" aria-labelledby="servicios-title">
+    <section ref={sectionRef} id="servicios" className="section services" aria-labelledby="servicios-title">
+      <div className="services-bg" aria-hidden="true">
+        <span className="services-grid-lines" />
+        <span className="services-orb services-orb-a" />
+        <span className="services-orb services-orb-b" />
+        <span className="services-scan" />
+      </div>
       <div className="container">
         <div className="section-head" data-reveal>
           <div>
-            <p className="eyebrow">Nuestros servicios</p>
-            <h2 id="servicios-title">Todo lo que tu negocio necesita en tecnología</h2>
+            <p className="eyebrow eyebrow-dark">Nuestros servicios</p>
+            <h2 id="servicios-title">
+              Todo lo que tu negocio necesita en <span className="shine">tecnología</span>
+            </h2>
           </div>
-          <p className="muted section-head-note">Software, web, apps, infraestructura e inteligencia artificial con un mismo equipo.</p>
+          <p className="section-head-note services-note-text">
+            Software, web, apps, infraestructura e inteligencia artificial con un mismo equipo.
+          </p>
         </div>
 
         <ul className="bento">
           {featured.map(({ key, icon, title, text, tags, Visual }, i) => (
             <li
               key={key}
-              className={`bento-card bento-${key}`}
+              className={`bento-card glow-card tilt bento-${key}`}
               data-reveal
               style={{ '--i': i } as React.CSSProperties}
             >
+              {key === 'ai' && <span className="ai-ring" aria-hidden="true" />}
               <div className="bento-visual">
                 <Visual />
               </div>
@@ -223,7 +282,7 @@ export function Services() {
 
         <ul className="more-services">
           {more.map((m, i) => (
-            <li key={m.title} className="more-card" data-reveal style={{ '--i': i } as React.CSSProperties}>
+            <li key={m.title} className="more-card glow-card" data-reveal style={{ '--i': i } as React.CSSProperties}>
               <span className="more-icon">
                 <Icon name={m.icon} size={22} />
               </span>

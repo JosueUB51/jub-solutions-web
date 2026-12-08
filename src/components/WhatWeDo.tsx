@@ -13,13 +13,13 @@ export function WhatWeDo() {
     <section id="que-hacemos" className="section what" aria-labelledby="que-hacemos-title">
       <div className="container what-grid">
         <div className="what-intro" data-reveal>
-          <p className="eyebrow eyebrow-dark">Qué hacemos</p>
+          <p className="eyebrow">Qué hacemos</p>
           <h2 id="que-hacemos-title">Convertimos tareas manuales en procesos que funcionan solos</h2>
           <p className="what-lead">
             Identificamos dónde se pierde tiempo en tu operación, como capturas repetidas, seguimientos manuales o
             información aislada, y construimos el software que lo resuelve.
           </p>
-          <a href="#contacto" className="btn btn-light">
+          <a href="#contacto" className="btn btn-primary">
             Cuéntanos tu caso
             <Icon name="arrow" size={18} />
           </a>

@@ -9,7 +9,7 @@ export function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <a href="#inicio" aria-label="JUB Solutions, volver al inicio">
-              <Logo width={250} />
+              <Logo width={250} variant="mark" />
             </a>
             <p>
               {site.name} · {site.tagline}
