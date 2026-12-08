@@ -16,7 +16,7 @@ export const site: SiteConfig = {
 
   contact: {
     /** Correo público, p. ej. 'contacto@jubtec.com'. PENDIENTE */
-    email: '',
+    email: 'contacto@jubtec.com',
     /** Teléfono visible, p. ej. '951 123 4567'. PENDIENTE */
     phone: '951 640 6010',
     /** WhatsApp en formato internacional sin espacios ni '+', p. ej. '5219511234567'. PENDIENTE */
