@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 import { HeroConsole, HeroIllustration, HeroStatus } from './HeroIllustration'
 import { Icon } from './Icon'
 
-const title = 'Software a la medida de cómo opera tu negocio'
+const title = 'Software a la medida de cómo opera tu empresa'
 
 export function Hero() {
   return (
@@ -28,7 +28,7 @@ export function Hero() {
           </p>
           <div className="hero-actions hero-in" style={{ '--d': '0.68s' } as React.CSSProperties}>
             <a href="#contacto" className="btn btn-light">
-              Hablemos de tu proyecto
+              Solicitar propuesta
               <Icon name="arrow" size={18} />
             </a>
             <a href="#servicios" className="link-secondary">

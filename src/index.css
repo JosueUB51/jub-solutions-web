@@ -392,6 +392,28 @@ main:focus {
   color: var(--ink);
   background: var(--ivory-2);
 }
+.header-cta {
+  max-width: 260px;
+  overflow: hidden;
+  transition:
+    max-width 0.5s var(--ease-out),
+    padding 0.5s var(--ease-out),
+    margin 0.5s var(--ease-out),
+    opacity 0.35s var(--ease),
+    transform 0.5s var(--ease-out),
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+.header-cta.is-hidden {
+  max-width: 0;
+  padding-inline: 0;
+  margin-left: -32px;
+  opacity: 0;
+  transform: translateX(12px);
+  pointer-events: none;
+  border-width: 0;
+}
 .is-dark .header-cta {
   --btn-bg: var(--ivory);
   --btn-fg: var(--ink);
@@ -2734,6 +2756,9 @@ a.contact-item:hover {
   }
   .header-cta {
     padding: 0 16px;
+  }
+  .header-cta.is-hidden {
+    margin-left: -18px;
   }
   .hero-console {
     width: 50%;

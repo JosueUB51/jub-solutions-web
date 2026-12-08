@@ -11,6 +11,7 @@ export function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
+  const [showCta, setShowCta] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
 
@@ -19,6 +20,20 @@ export function Header() {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // El botón del menú solo aparece cuando el botón principal de la portada ya no se ve
+  useEffect(() => {
+    const target = document.querySelector('.hero-actions')
+    if (!target) {
+      setShowCta(true)
+      return
+    }
+    const io = new IntersectionObserver(([e]) => setShowCta(!e.isIntersecting), {
+      rootMargin: '-80px 0px 0px 0px',
+    })
+    io.observe(target)
+    return () => io.disconnect()
   }, [])
 
   // Resalta la sección visible en la navegación
@@ -84,8 +99,14 @@ export function Header() {
           </ul>
         </nav>
 
-        <a href="#contacto" className="btn btn-sm header-cta">
-          Hablemos de tu proyecto
+        <a
+          href="#contacto"
+          className={`btn btn-sm header-cta${showCta ? '' : ' is-hidden'}`}
+          aria-hidden={showCta ? undefined : true}
+          tabIndex={showCta ? undefined : -1}
+        >
+          Solicitar propuesta
+          <Icon name="arrow" size={16} />
         </a>
 
         <button
@@ -114,7 +135,7 @@ export function Header() {
             ))}
           </ul>
           <a href="#contacto" className="btn btn-primary btn-block" onClick={() => setOpen(false)}>
-            Hablemos de tu proyecto
+            Solicitar propuesta
           </a>
         </nav>
       </div>
