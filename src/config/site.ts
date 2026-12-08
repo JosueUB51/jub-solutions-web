@@ -12,10 +12,10 @@ type SiteConfig = {
 export const site: SiteConfig = {
   name: 'JUB Solutions',
   tagline: 'Desarrollo de Software',
-  url: 'https://jubsolutions.mx', // PENDIENTE: dominio definitivo (úsalo también en index.html)
+  url: 'https://www.jubtec.com', // Dominio principal (también en index.html)
 
   contact: {
-    /** Correo público, p. ej. 'hola@jubsolutions.mx'. PENDIENTE */
+    /** Correo público, p. ej. 'contacto@jubtec.com'. PENDIENTE */
     email: '',
     /** Teléfono visible, p. ej. '951 123 4567'. PENDIENTE */
     phone: '951 640 6010',

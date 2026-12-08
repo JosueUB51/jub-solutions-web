@@ -27,7 +27,7 @@ Los campos vacíos se ocultan en producción. En `npm run dev` aparece un aviso 
 
 **Formulario:** valida los campos y muestra los errores junto a cada uno. Sin `endpoint` configurado muestra «El envío en línea todavía no está disponible» y **no** confirma el envío. Con endpoint muestra «Enviando…», luego el mensaje de éxito, o un error si el servidor falla.
 
-**Dominio:** si el dominio no es `jubsolutions.mx`, reemplázalo en `index.html` (canonical, Open Graph, Twitter y JSON-LD).
+**Dominio:** si cambias de dominio, reemplázalo en `index.html` (canonical, Open Graph, Twitter y JSON-LD).
 
 ## Logo y recursos
 
