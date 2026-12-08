@@ -31,12 +31,12 @@ export function About() {
           <div className="about-lead" data-reveal>
             <p className="eyebrow">Quiénes somos</p>
             <h2 id="nosotros-title">
-              Una consultora que primero entiende tu negocio <span className="soft">y después escribe código.</span>
+              Un equipo que primero entiende tu negocio <span className="soft">y después escribe código.</span>
             </h2>
           </div>
           <div className="about-text" data-reveal>
             <p>
-              JUB Solutions es una consultora tecnológica. Creemos que la tecnología debe adaptarse
+              JUB Solutions es una empresa de desarrollo de software. Creemos que la tecnología debe adaptarse
               a la forma en que trabaja cada organización, no al revés.
             </p>
             <p>

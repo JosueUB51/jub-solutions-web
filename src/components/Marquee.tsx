@@ -7,6 +7,7 @@ const items = [
   'Automatización',
   'Integraciones y APIs',
   'Bases de datos',
+  'Consultoría tecnológica',
   'Soporte técnico',
 ]
 

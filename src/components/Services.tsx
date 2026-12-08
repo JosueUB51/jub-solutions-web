@@ -176,7 +176,7 @@ const more = [
   { icon: 'automation', title: 'Automatización', text: 'Tareas repetitivas que se hacen solas' },
   { icon: 'integration', title: 'Integraciones y APIs', text: 'Tus herramientas, conectadas' },
   { icon: 'database', title: 'Bases de datos y reportes', text: 'Información clara para decidir' },
-  { icon: 'search', title: 'Consultoría', text: 'Qué digitalizar primero y por qué' },
+  { icon: 'search', title: 'Consultoría tecnológica', text: 'Asesoría para elegir y planear tu tecnología' },
   { icon: 'support', title: 'Soporte técnico', text: 'Mantenimiento y acompañamiento' },
 ] as const
 

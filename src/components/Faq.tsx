@@ -19,6 +19,10 @@ const faqs = [
     a: 'No. Te explicamos cada decisión en lenguaje claro y nos encargamos de la parte técnica. Tú nos cuentas cómo funciona tu negocio.',
   },
   {
+    q: '¿También dan consultoría?',
+    a: 'Sí. Si necesitas orientación para elegir un sistema, revisar uno que ya tienes o planear cómo digitalizar tu operación, te asesoramos, aunque el desarrollo no lo hagamos nosotros.',
+  },
+  {
     q: '¿Qué pasa después de la entrega?',
     a: 'Capacitamos a tu equipo y te acompañamos con soporte y ajustes. Cuando tu operación cambie, el sistema puede crecer con ella.',
   },

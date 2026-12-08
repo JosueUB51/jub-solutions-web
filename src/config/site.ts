@@ -11,7 +11,7 @@ type SiteConfig = {
 
 export const site: SiteConfig = {
   name: 'JUB Solutions',
-  tagline: 'Consultora Tecnológica',
+  tagline: 'Desarrollo de Software',
   url: 'https://jubsolutions.mx', // PENDIENTE: dominio definitivo (úsalo también en index.html)
 
   contact: {

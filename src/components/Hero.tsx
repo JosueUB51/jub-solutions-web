@@ -11,7 +11,7 @@ export function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="eyebrow eyebrow-dark hero-in" style={{ '--d': '0.05s' } as React.CSSProperties}>
-            Consultora tecnológica
+            Desarrollo de software
           </p>
           <h1 id="hero-title" aria-label={title}>
             {title.split(' ').map((w, i) => (
